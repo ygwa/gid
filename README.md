@@ -68,6 +68,9 @@ gid add
 
 # Or specify arguments
 gid add --id work --name "John Doe" --email "john@company.com"
+
+# Or use short flags
+gid add -i work -n "John Doe" -e "john@company.com"
 ```
 
 ### 2. Switch Identity
@@ -124,6 +127,7 @@ Commands:
   auto         Automatically switch identity based on rules
   hook         Manage Git hooks
   audit        Audit commit history
+  fix-commit   Fix identity information in commits
   completions  Generate shell completion scripts
   help         Print this message or the help of the given subcommand(s)
 
@@ -148,6 +152,11 @@ gid add
 gid add --id work \
   --name "John Doe" \
   --email "john@company.com" \
+  --ssh-key ~/.ssh/id_work \
+  --gpg-key ABCD1234
+
+# Using short flags
+gid add -i work -n "John Doe" -e "john@company.com" \
   --ssh-key ~/.ssh/id_work \
   --gpg-key ABCD1234
 
@@ -211,6 +220,25 @@ gid audit
 
 # Audit specified directory
 gid audit --path ~/projects
+```
+
+### Fix Commits
+
+```bash
+# Fix identity in the most recent commit
+gid fix-commit
+
+# Fix a specific commit
+gid fix-commit abc1234
+
+# Fix using a specific identity
+gid fix-commit -i work
+
+# Batch fix a range of commits
+gid fix-commit -r HEAD~3..HEAD
+
+# Fix without confirmation prompts
+gid fix-commit -y
 ```
 
 ## ⚙️ Configuration
