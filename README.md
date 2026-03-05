@@ -9,7 +9,8 @@
   <a href="#installation">Installation</a> •
   <a href="#quick-start">Quick Start</a> •
   <a href="#usage">Usage</a> •
-  <a href="#configuration">Configuration</a>
+  <a href="#configuration">Configuration</a> •
+  <a href="#advanced">Advanced</a>
 </p>
 
 <p align="center">
@@ -24,12 +25,14 @@
 
 - 🚀 **One-click Switch** - Quickly switch between multiple Git identities
 - 📋 **Smart Rules** - Automatically match identities based on path or remote URL
-- 🔑 **SSH Integration** - Automatically configure SSH keys
+- 🔑 **SSH Integration** - Automatically configure SSH keys and ssh-agent
 - 🔏 **GPG Signing** - Support commit signing key management
 - 🪝 **Git Hooks** - Automatically check identity before commit
 - 📊 **Audit** - Check for identity issues in commit history
 - 🌍 **Cross-platform** - Native support for Linux, macOS, and Windows
 - ⚡ **High Performance** - Written in Rust, extremely fast startup
+
+---
 
 ## 📦 Installation
 
@@ -48,15 +51,11 @@ cargo build --release
 sudo cp target/release/gid /usr/local/bin/
 ```
 
-### Homebrew (Coming Soon)
-
-```bash
-brew install ygwa/tap/gid
-```
-
 ### Download Binary
 
 Download binaries for your platform from the [Releases](https://github.com/ygwa/gid/releases) page.
+
+---
 
 ## 🚀 Quick Start
 
@@ -106,6 +105,8 @@ gid hook install
 gid hook install -g
 ```
 
+---
+
 ## 📖 Usage
 
 ```
@@ -114,22 +115,21 @@ gid - Git Identity Manager
 Usage: gid <COMMAND>
 
 Commands:
-  switch       Switch to specified identity
-  list         List all identities
-  current      Show current identity
+  switch       Switch to a specified identity [aliases: sw]
+  list         List all identities [aliases: ls]
+  current      Show current identity [aliases: c]
   add          Add a new identity
-  remove       Remove an identity
+  remove       Remove an identity [aliases: rm]
   edit         Edit configuration file
   export       Export configuration
   import       Import configuration
   rule         Manage rules
-  doctor       Check identity configuration issues
+  doctor       Check identity configuration in current directory
   auto         Automatically switch identity based on rules
   hook         Manage Git hooks
-  audit        Audit commit history
+  audit        Audit identity information in commit history
   fix-commit   Fix identity information in commits
   completions  Generate shell completion scripts
-  help         Print this message or the help of the given subcommand(s)
 
 Options:
   -h, --help     Print help
@@ -241,6 +241,8 @@ gid fix-commit -r HEAD~3..HEAD
 gid fix-commit -y
 ```
 
+---
+
 ## ⚙️ Configuration
 
 ### Configuration File Location
@@ -299,6 +301,28 @@ Create a `.gid` file in the project root to specify the default identity:
 work
 ```
 
+### Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `GID_COLOR` | Enable/disable color output | `true` |
+| `NO_COLOR` | Disable color output (standard) | - |
+| `GID_VERBOSE` | Enable verbose output | from config |
+| `GID_EDITOR` | Editor for `gid edit` | `EDITOR` |
+| `GID_CONFIG_DIR` | Custom config directory | - |
+
+---
+
+## 📚 Advanced Documentation
+
+For detailed information about advanced features, see:
+
+- [SSH Integration](docs/ssh.md) - SSH key management, ssh-agent, config
+- [GPG Signing](docs/gpg.md) - GPG key management and commit signing
+- [Git Hooks](docs/hooks.md) - Pre-commit hooks, bypass options
+
+---
+
 ## 🐚 Shell Completion
 
 ```bash
@@ -314,6 +338,8 @@ gid completions fish > ~/.config/fish/completions/gid.fish
 # PowerShell
 gid completions powershell > gid.ps1
 ```
+
+---
 
 ## 🔧 Development
 
@@ -345,16 +371,14 @@ src/
 └── audit/            # Audit functionality
 ```
 
+---
+
 ## 🤝 Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+Contributions are welcome. Please open an issue or submit a PR.
+
+---
 
 ## 📄 License
 
 MIT License - see [LICENSE](LICENSE) file.
-
----
-
-<p align="center">
-  If this tool helps you, please give it a ⭐️
-</p>
