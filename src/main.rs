@@ -85,6 +85,12 @@ fn main() -> Result<()> {
         Commands::Completions { shell } => {
             commands::completions::execute(shell)?;
         }
+        Commands::Ssh { action } => {
+            commands::ssh::execute(action)?;
+        }
+        Commands::Gpg { action } => {
+            commands::gpg::execute(action)?;
+        }
     }
 
     Ok(())

@@ -143,6 +143,18 @@ pub enum Commands {
         #[arg(value_enum)]
         shell: ShellType,
     },
+
+    /// Manage SSH keys and ssh-agent
+    Ssh {
+        #[command(subcommand)]
+        action: SshAction,
+    },
+
+    /// Manage GPG keys
+    Gpg {
+        #[command(subcommand)]
+        action: GpgAction,
+    },
 }
 
 #[derive(Subcommand, Clone)]
@@ -204,6 +216,53 @@ pub enum HookAction {
     },
 
     /// Show hook status
+    Status,
+}
+
+#[derive(Subcommand, Clone)]
+pub enum SshAction {
+    /// List keys in ssh-agent
+    List,
+
+    /// Add SSH key to ssh-agent
+    Add {
+        /// SSH key path
+        #[arg(default_value = "~/.ssh/id_rsa")]
+        key: PathBuf,
+    },
+
+    /// Remove SSH key from ssh-agent
+    Remove {
+        /// SSH key path
+        #[arg(default_value = "~/.ssh/id_rsa")]
+        key: PathBuf,
+    },
+
+    /// Check if ssh-agent is running
+    Status,
+
+    /// Generate new SSH key pair
+    Generate {
+        /// Key name (e.g., work, personal)
+        name: String,
+
+        /// Email for key comment
+        email: String,
+    },
+}
+
+#[derive(Subcommand, Clone)]
+pub enum GpgAction {
+    /// List available GPG keys
+    List,
+
+    /// Verify a GPG key exists
+    Verify {
+        /// Key ID or email
+        key: String,
+    },
+
+    /// Check if GPG is available
     Status,
 }
 
