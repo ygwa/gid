@@ -1,6 +1,6 @@
 [package]
 name = "ggid"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 authors = ["gid contributors"]
 description = "Git Identity Manager - A complete solution for managing multiple Git identities"
