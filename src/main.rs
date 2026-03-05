@@ -10,8 +10,21 @@ mod ssh;
 use anyhow::Result;
 use clap::Parser;
 use cli::{Cli, Commands};
+use colored::control;
+use config::Config;
+
+/// 初始化颜色输出控制
+fn init_color_output() {
+    let config = Config::load().unwrap_or_default();
+    if !config.settings.color_enabled() {
+        control::set_override(false);
+    }
+}
 
 fn main() -> Result<()> {
+    // 初始化颜色输出控制
+    init_color_output();
+
     let cli = Cli::parse();
 
     match cli.command {

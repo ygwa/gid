@@ -8,6 +8,7 @@ use crate::ssh::SshManager;
 /// 切换身份
 pub fn execute(identity_id: &str, global: bool) -> Result<()> {
     let config = Config::load()?;
+    let verbose = config.settings.verbose_enabled();
 
     // 查找身份
     let identity = config
@@ -40,10 +41,10 @@ pub fn execute(identity_id: &str, global: bool) -> Result<()> {
                 // 添加密钥到 ssh-agent
                 if let Err(e) = ssh.add_to_agent(ssh_key) {
                     eprintln!("{} Failed to add key to ssh-agent: {}", "!".yellow(), e);
-                } else {
+                } else if verbose {
                     println!("  {} SSH key added to agent", "🔑".dimmed());
                 }
-            } else {
+            } else if verbose {
                 println!(
                     "  {} ssh-agent not running, skipping key addition",
                     "!".yellow()
@@ -81,16 +82,18 @@ pub fn execute(identity_id: &str, global: bool) -> Result<()> {
         identity.email.cyan()
     );
 
-    if let Some(ref desc) = identity.description {
-        println!("  {}", desc.dimmed());
-    }
+    if verbose {
+        if let Some(ref desc) = identity.description {
+            println!("  {}", desc.dimmed());
+        }
 
-    if identity.ssh_key.is_some() {
-        println!("  {} SSH key configured", "🔑".dimmed());
-    }
+        if identity.ssh_key.is_some() {
+            println!("  {} SSH key configured", "🔑".dimmed());
+        }
 
-    if identity.gpg_key.is_some() {
-        println!("  {} GPG signing enabled", "🔏".dimmed());
+        if identity.gpg_key.is_some() {
+            println!("  {} GPG signing enabled", "🔏".dimmed());
+        }
     }
 
     Ok(())

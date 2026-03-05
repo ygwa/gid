@@ -6,6 +6,7 @@ use crate::config::Config;
 
 /// 编辑配置文件
 pub fn execute() -> Result<()> {
+    let config = Config::load()?;
     let config_path = Config::config_path()?;
 
     // 确保配置文件存在
@@ -19,16 +20,12 @@ pub fn execute() -> Result<()> {
         );
     }
 
-    // 获取编辑器
-    let editor = std::env::var("EDITOR")
-        .or_else(|_| std::env::var("VISUAL"))
-        .unwrap_or_else(|_| {
-            if cfg!(target_os = "windows") {
-                "notepad".to_string()
-            } else {
-                "vi".to_string()
-            }
-        });
+    // 获取编辑器 - 使用配置中的设置
+    let editor = config.settings.get_editor().ok_or_else(|| {
+        anyhow::anyhow!(
+            "No editor configured. Please set GID_EDITOR, EDITOR environment variable or configure in settings."
+        )
+    })?;
 
     println!(
         "{} Editing configuration file using {}...",
@@ -41,7 +38,7 @@ pub fn execute() -> Result<()> {
     let status = Command::new(&editor)
         .arg(&config_path)
         .status()
-        .with_context(|| format!("Failed to start editor: {editor}"))?;
+        .with_context(|| format!("Failed to start editor: {}", editor))?;
 
     if !status.success() {
         anyhow::bail!("Editor exited abnormally");
